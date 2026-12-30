@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-audio-chunk-framer"
+version = "0.1.0"
+description = "Analyzes and frames raw/base64 PCM16 audio chunks (16kHz/24kHz) using Python stdlib (struct/math/base64) to compute RMS dBFS, clipping ratio, silence detection, and fixed-duration frame slicing"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+multimodal-audio-chunk-framer = "multimodal_audio_chunk_framer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["multimodal_audio_chunk_framer*"]
